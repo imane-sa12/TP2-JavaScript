@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ex8</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id = "DivID">
+    Passez la souric ici
+  </div>
+  <script>
+    let Div = document.getElementById("DivID");
+    Div.addEventListener('mouseover',()=>{
+      Div.style.backgroundColor='red';
+    });
+    Div.addEventListener('mouseout',()=>{
+      Div.style.backgroundColor='blue';
+    })
+    
+  </script>
+</body>
+</html>

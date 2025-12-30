@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    input[type="text"] {
+      width: 300px;
+      padding: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    #productsList li:hover{
+      background-color: #ddd;
+    }
+
+  </style>
+</head>
+<body>
+  <input type="text" id="input" placeholder="Rechercher un produit">
+  <ul id="productsList">
+    <li>Ordinateur Portable</li>
+    <li>Smartphone</li>
+    <li>Casque Audio</li>
+    <li>Ecran LED</li>
+    <li>Clavier Mecanique</li>
+    <li>Souris Sans Fil </li>
+  </ul>
+  <script>
+    const Input =document.getElementById("input");
+    const productsList = document.getElementById('productsList');
+    const products = productsList.getElementsByTagName('li');
+
+    Input.addEventListener("keyup",()=>{
+      const filter = Input.value.toLowerCase();
+      for( let i = 0; i <products.length; i++){
+        const itemText = products[i].textContent.toLowerCase();
+        if ( itemText.includes(filter)){
+          products[i].style.display = " list-item ";
+        }
+        else{
+           products[i].style.display = "none";
+
+        }
+      }
+    })
+  </script> 
+
+  
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>EX1</title>
+</head>
+
+<body>
+  <div id="DivID">
+    <button id="Button" onclick="Changer()">Click to change</button>
+  </div>
+  <script>
+    function Changer() {
+      const div = document.getElementById('DivID');
+      if (div.style.backgroundColor === 'blue' || div.style.backgroundColor === '') {
+        div.style.backgroundColor = 'lightgrey';
+      }
+      else {
+        div.style.backgroundColor = 'blue'
+      }
+    }
+  </script>
+</body>
+
+</html>

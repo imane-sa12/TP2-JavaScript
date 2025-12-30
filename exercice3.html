@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ex3</title>
+</head>
+<body>
+  <form id="monForm" onsubmit="Verifier()">
+    <label>Nom:</label>
+    <input type="text" id="username" placeholder="Entrer votre nom"><br><br>
+    <label>E-mail:</label>
+    <input type="text" id="e-mail" placeholder="Entrer votre e-mail"><br><br>
+    <button type="submit" id = "Btn"  >Soumettre</button>
+  </form>
+  <script>
+    const btn = document.getElementById("Btn");
+    
+    function Verifier(){
+      event.preventDefault();
+      const nom = document.getElementById('username').value.trim();
+      const mail = document.getElementById('e-mail').value.trim();
+      if ( nom === '' || mail === ''){
+        
+        alert('Veulliez remplir tous les champs !');
+      }
+      else{
+        alert('Formulaire valide ');
+       event.target.submit();
+      }
+    }
+   /*function VerfierForm(){
+      const nom = document.getElementById('username').value.trim();
+      const mail = document.getElementById('e-mail').value.trim();
+      if ( nom === '' || mail === ''){
+        
+        alert('Veulliez remplir tous les champs !');
+        return false;
+      }
+      
+        return true;}
+      */
+
+    
+
+  </script>
+</body>
+</html>

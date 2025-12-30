@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu deroulant anime</title>
+  <style>
+
+body {
+  font-family: Arial, sans-serif;
+  padding: 50px;
+}
+#menu {
+  width: 200px;
+}
+#menu-title {
+  background-color: #444;
+  color: white;
+  padding: 12px;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 5px;
+}
+#menu-title:hover {
+  background-color: #666;
+}
+#menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+  background-color: #f2f2f2;
+  border-radius: 5px;
+  overflow: hidden;
+}
+#menu-list li {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
+}
+#menu-list li:last-child {
+  border-bottom: none;
+}
+
+#menu-list li:hover {
+  background-color: #ddd;
+}
+.hidden {
+  display: none;
+}
+
+.show {
+  display: block;
+}
+
+  </style>
+</head>
+<body>
+  <div id="menu"> 
+    <div id="menu-title" onclick="showList()">Menu</div>
+    <ul id="menu-list" class="hidden">
+      <li>A</li>
+      <li>B</li>
+      <li>C</li>
+    </ul>
+  </div>
+  <script>
+    const MenuTitle= document.getElementById('menu-title');
+    const MenuList = document.getElementById('menu-list');
+    function showList(){
+      MenuList.classList.toggle("show");
+    }
+  </script>
+  
+</body>
+</html>

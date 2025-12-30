@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ex9</title>
+  <link rel ="stylesheet" href="style9.css">
+</head>
+<body>
+  <div id="MyToDoList">
+    <input type="text" placeholder="Ajouter une tâche" id="input">
+    <button id="addBtn" onclick="addTask()">Ajouter</button>
+    <ul id="ToDoList" >
+      
+  
+    </ul>
+  </div>
+  <script>
+      const Input = document.getElementById("input");
+      let TODOLIST = document.getElementById("ToDoList");
+      function addTask(){
+        const text = Input.value.trim();
+        if ( text === '') { 
+          alert('Ajouter une tâche!'); 
+          return;
+        };
+        //Création d’un <li> pour la tâche
+        let li = document.createElement('li');
+        li.textContent = text; 
+        //Création boutton Supprimer
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Supprimer";
+        deleteBtn.classList.add("btn-delete");
+        deleteBtn.addEventListener("click", function() {
+        li.remove(); 
+        });
+        //Ajout du boutton à la tâche
+        li.appendChild(deleteBtn);
+        // Ajout de la tâche complète dans la liste
+        ToDoList.appendChild(li);
+        //Ajout avec la touche Entrée
+        Input.addEventListener("keypress",      function(event) {
+        if (event.key === "Enter") {
+        addTask();
+        }
+       });
+        //Vider le champ après ajout
+        Input.value = "";
+
+        
+      }
+  </script>
+  
+</body>
+</html>

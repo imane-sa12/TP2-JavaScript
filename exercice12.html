@@ -1,0 +1,28 @@
+<h2>Responsive avec JavaScript</h2>
+<div id="box">Je disparais si écran petit</div>
+<style>
+
+#box {
+  background-color: lightblue;
+  padding: 20px;
+  margin: 10px;
+}
+</style>
+<script>
+function ajusterLayout() {
+  let largeur = window.innerWidth;
+  let box = document.getElementById("box");
+
+  if (largeur < 600) {
+    box.style.display = "none";
+  } else {
+    box.style.display = "block";
+  }
+}
+
+// Au chargement
+ajusterLayout();
+
+// Lors du redimensionnement
+window.addEventListener("resize", ajusterLayout);
+</script>

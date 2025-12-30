@@ -1,0 +1,49 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 13</title>
+    <style>
+      .progress-container {
+        width: 100%;
+        background-color: #ddd;
+        height: 25px;
+        margin-bottom: 10px;
+      }
+
+      #progress-bar {
+        width: 0%;
+        height: 100%;
+        background-color: green;
+      }
+    </style>
+   
+  </head>
+  <body>
+    <h2>Barre de Progression</h2>
+
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+
+    <button onclick="demarrer()">Démarrer la progression</button>
+    <script>
+function demarrer() {
+  let bar = document.getElementById("progress-bar");
+  let width = 0;
+
+  let interval = setInterval(() => {
+    if (width >= 100) {
+      clearInterval(interval);
+    } else {
+      width++;
+      bar.style.width = width + "%";
+    }
+  }, 50);
+}
+</script>
+
+
+  </body>
+  </html>

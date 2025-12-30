@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modale de notification</title>
+  <style>
+    /* ===== page ===== */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+    }
+
+    /* ===== overlay / modale ===== */
+    .overlay {
+      position: fixed;
+      inset: 0; /* top:0; right:0; bottom:0; left:0; */
+      background: rgba(0,0,0,0.45);
+      display: none; /* cachée par défaut */
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      width: 90%;
+      max-width: 480px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      padding: 20px;
+      transform: translateY(-6px);
+      transition: transform 160ms ease, opacity 160ms ease;
+      outline: none;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      margin: 0;
+      color: #222;
+    }
+
+    .modal-body {
+      color: #333;
+      line-height: 1.4;
+      margin: 12px 0 18px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-close {
+      background: #6c757d; /* gris */
+      color: white;
+    }
+
+    .btn-primary {
+      background: #007bff;
+      color: white;
+    }
+
+    /* small visual polish */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Exemple de modale</h1>
+    <p>Clique sur le bouton pour ouvrir la modale.</p>
+    <button id="openBtn">Ouvrir</button>
+  </div>
+
+  <!-- Overlay + modale -->
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div 
+      id="modal" 
+      class="modal" 
+      role="dialog" 
+      aria-modal="true" 
+      aria-labelledby="modalTitle"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <h2 id="modalTitle" class="modal-title">Notification</h2>
+        <!-- petit bouton visuel pour fermer (optionnel) -->
+        <button id="closeIcon" class="btn-close" aria-label="Fermer la modale">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p>Ceci est une modale simple. Tu peux la fermer en cliquant sur "Fermer", en cliquant sur l’arrière-plan ou en appuyant sur la touche <kbd>Esc</kbd>.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button id="cancelBtn" class="btn-close">Fermer</button>
+        <button id="okBtn" class="btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // éléments
+    const openBtn = document.getElementById('openBtn');
+    const overlay = document.getElementById('overlay');
+    const modal = document.getElementById('modal');
+    const closeIcon = document.getElementById('closeIcon');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const okBtn = document.getElementById('okBtn');
+
+    // pour restaurer le focus après la fermeture
+    let lastFocusedElement = null;
+
+    // ouvrir la modale
+    function openModal() {
+      lastFocusedElement = document.activeElement;
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden', 'false');
+      // mettre le focus dans la modale pour l'accessibilité
+      modal.focus();
+      // petite animation visuelle
+      modal.style.transform = 'translateY(0)';
+    }
+
+    // fermer la modale
+    function closeModal() {
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden', 'true');
+      modal.style.transform = 'translateY(-6px)';
+      // restaurer le focus sur le bouton qui a ouvert
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    // événements
+    openBtn.addEventListener('click', openModal);
+    closeIcon.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+
+    // action OK (exemple)
+    okBtn.addEventListener('click', function () {
+      // ici tu peux faire quelque chose (envoi, confirmation, etc.)
+      alert('Action OK exécutée');
+      closeModal();
+    });
+
+    // fermer en cliquant sur l'arrière-plan (overlay)
+    overlay.addEventListener('click', function (e) {
+      // si le clic est sur l'overlay (et non dans la modale)
+      if (e.target === overlay) closeModal();
+    });
+
+    // fermer avec la touche Escape
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('show')) {
+        closeModal();
+      }
+      // gestion simple du focus trap (éviter que le focus sorte de la modale avec TAB)
+      if (e.key === 'Tab' && overlay.classList.contains('show')) {
+        const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!focusable.length) {
+          e.preventDefault();
+          return;
+        }
+        if (e.shiftKey) { // shift+tab
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else { // tab
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

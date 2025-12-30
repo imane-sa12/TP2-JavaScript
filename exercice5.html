@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carousel d'images</title>
+  <style>
+    #carousel {
+  text-align: center;
+  margin-top: 30px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+  </style>
+</head>
+<body>
+  <div id="carousel">
+    <img id="image" src="js.jpg" width="300"><br>
+    <button id = "prev" onclick="Prev()">Precedent</button>
+    <button id = "next" onclick="Next()">Suivant</button>
+  </div>
+  <script>
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const image = document.getElementById('image')
+    const images =[ 
+      "./assets/js.jpg",
+      "./assets/html-icon.webp",
+      "./assets/css-icon.jpeg"
+    ]
+    let index = 0;
+    function updateSrc(){
+      image.src = images[index];
+
+    }
+    function Prev(){
+      index --;
+      if (index < 0)
+      index = images.length-1;
+      updateSrc();
+    }
+    function Next(){
+      index ++;
+      if (index === images.length)
+      index = 0 ;
+      updateSrc();
+    }
+
+  </script>
+</body>
+</html>
